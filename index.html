@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>יונתן | מוקד המערכות</title>
 <meta name="description" content="יונתן, מוקד המערכות: מערכות טלפוניות בימות המשיח, אפליקציות אנדרואיד, אתרים ותוספים לפורומים.">
-<meta name="theme-color" content="#0b4f56">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="יונתן | מוקד המערכות">
 <meta property="og:description" content="מערכות טלפוניות, אפליקציות, אתרים ותוספים. מהשיחה הראשונה ועד מערכת שעובדת.">
 <meta property="og:type" content="website">
@@ -13,8 +13,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{var p=JSON.parse(localStorage.getItem('yn-prefs')||'{}'),h=document.documentElement;if(p.theme&&p.theme!=='auto')h.dataset.theme=p.theme;if(p.size)h.style.fontSize=p.size+'%';['contrast','links','still'].forEach(function(k){if(p[k])h.classList.add('a-'+k)})}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"מוקד המערכות","founder":{"@type":"Person","name":"יונתן"},"telephone":"+972-73-364-3012","email":"mh0774020798@gmail.com","sameAs":["https://github.com/mh0774020798-droid","https://mitmachim.top/user/מוקד-המערכות"]}</script>
 </head>
@@ -40,10 +40,11 @@
 
 <main id="main">
 <section class="hero" id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
   <div class="wrap heroText">
     <div>
       <p id="greet"></p>
-      <h1>אתם אומרים מה צריך, אני מחבר את הקו</h1>
+      <h1 aria-label="אתם אומרים מה צריך, אני מחבר את הקו"><span aria-hidden="true">צריכים <span class="swap"><b id="word">קו טלפוני?</b></span><br>אני מחבר.</span></h1>
     </div>
     <div class="lead">
       <p>קווים טלפוניים, אפליקציות, אתרים ותוספים לפורומים. מהשיחה הראשונה ועד מערכת שעובדת.</p>
@@ -183,7 +184,7 @@
 
 <footer>
   <div class="wrap foot">
-    <p><b>יונתן</b><br>מוקד המערכות</p>
+    <p class="mark" aria-hidden="true">יונתן</p><p>מוקד המערכות</p>
     <nav aria-label="תחתון"><a href="#services">שירותים</a><a href="#work">עבודות</a><a href="#price">מחירים</a><a href="#contact">יצירת קשר</a><button class="text" data-open="access">הצהרת נגישות</button><button class="text" data-open="privacy">פרטיות</button><button class="text" id="share">שיתוף האתר</button></nav>
     <p id="hdate"></p>
   </div>
@@ -206,6 +207,6 @@
 <dialog id="cmd" aria-label="חיפוש באתר"><input id="cmdQ" type="search" placeholder="מה מחפשים?" aria-label="מה מחפשים?"><ul id="cmdL"></ul></dialog>
 <div id="toast" role="status"></div>
 <noscript><p class="wrap">לצפייה מלאה יש להפעיל JavaScript. אפשר לפנות בטלפון 073-364-3012 או במייל mh0774020798@gmail.com.</p></noscript>
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

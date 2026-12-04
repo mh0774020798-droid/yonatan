@@ -9,12 +9,6 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('הועת�
 const calm=()=>root.classList.contains('a-still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* data */
-const ICON={
-phone:'<rect x="18" y="6" width="28" height="52" rx="5"/><path class="a" d="M26 20h2M32 20h0M38 20h0M26 28h0M32 28h0M38 28h0M26 36h0M32 36h0M38 36h0M28 48h8"/>',
-app:'<rect x="17" y="5" width="30" height="54" rx="6"/><path class="a" d="M25 24h14v14H25zM29 51h6"/>',
-web:'<rect x="5" y="11" width="54" height="42" rx="5"/><path d="M5 22h54"/><path class="a" d="M14 32h20M14 41h30"/>',
-plug:'<path d="M22 8v12M42 8v12M14 20h36v10a18 18 0 0 1-36 0z"/><path class="a" d="M32 48v12"/>',
-auto:'<circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/><path class="a" d="M27 32l4 4 7-8"/>'};
 const TOPICS=[
 {id:'phone',t:'קו טלפוני',need:'קו טלפוני לארגון',h:'קו שעונה, מקריא ומנתב',p:'מערכות ימות המשיח ו-IVR: תפריטים, חיבור לנתונים ומענה קולי.',l:['תפריטים ושלוחות מסודרים','הקראת נתונים מתעדכנים','תמלול ומענה בעברית']},
 {id:'app',t:'אפליקציה',need:'אפליקציה לנייד או למחשב',h:'אפליקציה שמתאימה לכם',p:'אנדרואיד, Windows ומק, עם ממשק עברי ואפשרות לעבודה בלי אינטרנט.',l:['ממשק מלא מימין לשמאל','עבודה גם ללא אינטרנט','קובץ התקנה מוכן']},
@@ -45,7 +39,7 @@ const applyPrefs=()=>{
  ['contrast','links','still'].forEach(k=>root.classList.toggle('a-'+k,!!prefs[k]));
  $$('[data-a]').forEach(i=>i.checked=!!prefs[i.dataset.a]);
  $('#szOut').textContent=(prefs.size||100)+'%';store.set('yn-prefs',prefs)};
-$('#themeBtn').onclick=()=>{const o=['auto','light','dark'],n=o[(o.indexOf(prefs.theme||'auto')+1)%3];prefs.theme=n;applyPrefs();toast({auto:'צבעים לפי המכשיר',light:'מצב בהיר',dark:'מצב כהה'}[n])};
+$('#themeBtn').onclick=()=>{prefs.theme=prefs.theme==='dark'?'light':'dark';applyPrefs();toast(prefs.theme==='dark'?'מצב כהה':'מצב בהיר')};
 $$('[data-a]').forEach(i=>i.onchange=()=>{prefs[i.dataset.a]=i.checked;applyPrefs()});
 $$('[data-sz]').forEach(b=>b.onclick=()=>{prefs.size=Math.min(150,Math.max(80,(prefs.size||100)+ +b.dataset.sz));applyPrefs();draw()});
 $('#accReset').onclick=()=>{['size','contrast','links','still'].forEach(k=>delete prefs[k]);applyPrefs();draw()};
@@ -72,8 +66,8 @@ const draw=()=>{
  const s=$('#cords'),b=s.getBoundingClientRect(),ans=$('#answer').getBoundingClientRect(),j=needBtns[sel].querySelector('.jack').getBoundingClientRect();
  const x1=j.left+j.width/2-b.left,y1=j.top+j.height/2-b.top,narrow=innerWidth<=700;
  const x2=narrow?b.width/2:ans.right-b.left,y2=narrow?b.height:ans.top+ans.height/2-b.top;
- const p=narrow?`M${x1} ${y1}C${x2} ${y1} ${x2} ${y1+30} ${x2} ${y2-8}`:`M${x1} ${y1}C${x1-(x1-x2)*.55} ${y1+70} ${x2+(x1-x2)*.5} ${y2+70} ${x2+14} ${y2}`;
- s.innerHTML=`<path d="${p}" stroke="#03191c" stroke-width="11" opacity=".5" transform="translate(0 5)"/><path id="cord" d="${p}" stroke="#c62f2b" stroke-width="8"/><path d="${p}" stroke="#f0857c" stroke-width="2" opacity=".6"/><circle cx="${x1}" cy="${y1}" r="9" fill="#e2b65a" stroke="#8d6a24"/><rect x="${x2-(narrow?9:2)}" y="${y2-(narrow?18:9)}" width="18" height="18" rx="4" fill="#e2b65a" stroke="#8d6a24"/>`;
+ const p=narrow?`M${x1} ${y1}C${x2} ${y1} ${x2} ${y1+30} ${x2} ${y2-8}`:`M${x1} ${y1}C${x1-(x1-x2)*.55} ${y1} ${x2+(x1-x2)*.45} ${y2} ${x2} ${y2}`;
+ s.innerHTML=`<path id="cord" d="${p}" stroke="var(--blue)" stroke-width="3"/><circle cx="${x1}" cy="${y1}" r="5" fill="var(--blue)" stroke="none"/><circle cx="${x2}" cy="${y2}" r="8" fill="var(--card)" stroke="var(--blue)" stroke-width="3"/>`;
  return s};
 const pick=(i,focus,anim=true)=>{sel=i;const t=TOPICS[i];
  needBtns.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(focus)needBtns[i].focus();
@@ -86,7 +80,13 @@ pick(0,false,false);
 const ro=new ResizeObserver(draw);ro.observe($('.board'));document.fonts?.ready.then(draw);
 
 /* services, topics */
-$('#svc').innerHTML=TOPICS.map(t=>`<article><svg viewBox="0 0 64 64" aria-hidden="true">${ICON[t.id]}</svg><h3>${t.h}</h3><p>${t.p}</p><button class="text" data-topic="${t.id}">לפנייה</button></article>`).join('');
+const SCENE={
+phone:'<div class="sc ph"><span class="wave">'+'<i></i>'.repeat(18)+'</span><span class="keys">'+[1,2,3,4,5,6,7,8,9].map(n=>`<i>${n}</i>`).join('')+'</span></div>',
+app:'<div class="sc ap"><span class="dev"><i></i><i></i><i></i><i></i><u></u></span><span class="dev two"><i></i><i></i><i></i><i></i><u></u></span></div>',
+web:'<div class="sc we"><span class="brz"><i class="bar"></i><i class="ttl"></i><i class="ln"></i><i class="ln s"></i><i class="im"></i></span></div>',
+plug:'<div class="sc pl"><span><i></i></span><span><i></i></span><span><i></i></span></div>',
+auto:'<div class="sc au"><svg viewBox="0 0 240 110"><path class="tr" d="M30 55H90C120 55 110 22 140 22H205M90 55C120 55 110 88 140 88H205"/><path class="go" pathLength="100" d="M30 55H90C120 55 110 22 140 22H205"/><path class="go b" pathLength="100" d="M30 55H90C120 55 110 88 140 88H205"/><circle cx="30" cy="55" r="15"/><circle cx="210" cy="22" r="13"/><circle cx="210" cy="88" r="13"/></svg></div>'};
+$('#svc').innerHTML=TOPICS.map(t=>`<article class="k-${t.id}"><div aria-hidden="true">${SCENE[t.id]}</div><h3>${t.h}</h3><p>${t.p}</p><button class="go" data-topic="${t.id}" aria-label="לפנייה בנושא ${t.t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 8v10h10"/></svg></button></article>`).join('');
 $('#topics').innerHTML=TOPICS.concat({id:'other',t:'אחר'}).map(t=>`<label><input type="radio" name="topic" id="tp-${t.id}" value="${t.t}"><span>${t.t}</span></label>`).join('');
 const goTopic=id=>{const r=$('#tp-'+id);if(r){r.checked=true;saveDraft()}$('#contact').scrollIntoView({behavior:calm()?'auto':'smooth'});setTimeout(()=>$('#name').focus({preventScroll:true}),500)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-topic]');if(t){if($('#dlg').open)$('#dlg').close();goTopic(t.dataset.topic)}
@@ -182,4 +182,26 @@ $('#cmdL').onclick=e=>{const b=e.target.closest('button');if(b)run(+b.dataset.k)
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();openCmd()}if(e.key==='Escape'){acc(false);menu(false)}});
 applyPrefs();onScroll();
+
+/* hero: a bundle of lines that follows the pointer */
+{const W=$('#word'),words=['קו טלפוני?','אפליקציה?','אתר?','תוסף?','אוטומציה?'];let w=0;
+setInterval(()=>{if(calm()||document.hidden||scrollY>innerHeight)return;
+ W.animate([{translate:'0 0'},{translate:'0 -105%'}],{duration:320,easing:'cubic-bezier(.7,0,.9,.3)',fill:'forwards'}).onfinish=()=>{w=(w+1)%words.length;W.textContent=words[w];W.animate([{translate:'0 105%'},{translate:'0 0'}],{duration:520,easing:'cubic-bezier(.1,.9,.2,1)',fill:'forwards'})}},2800);
+const c=$('#flow'),x=c.getContext('2d');let cw=0,ch=0,mx=.5,my=.5,tx=.5,ty=.5,t=0,raf=0,seen=true;
+const N=()=>cw<700?34:64;
+const paint=()=>{x.clearRect(0,0,cw,ch);const n=N(),dark=getComputedStyle(root).colorScheme==='dark';x.lineWidth=cw<700?1.1:1.4;
+ const g=x.createLinearGradient(0,0,cw,0);[['0','#ff5c3d'],['.3','#ff3d9a'],['.58','#2347ff'],['.82','#00b4d8'],['1','#19c37d']].forEach(([o,k])=>g.addColorStop(+o,k));x.strokeStyle=g;
+ const knot=cw*(.5+(mx-.5)*.35),ky=ch*(cw<700?.8:.72)+(my-.5)*90;
+ for(let i=0;i<n;i++){const u=i/(n-1)-.5,ph=t*.55+i*.075;x.globalAlpha=(dark?.75:.6)*(1-Math.abs(u)*1.1);
+  const a=ky+u*ch*.95+Math.sin(ph)*34,b=ky+u*ch*1.05+Math.cos(ph*.9)*34,m=ky+u*34+Math.sin(ph*1.3)*10;
+  x.beginPath();x.moveTo(-10,a);x.bezierCurveTo(knot*.45,a,knot*.62,m,knot,m);x.bezierCurveTo(knot+(cw-knot)*.38,m,knot+(cw-knot)*.55,b,cw+10,b);x.stroke()}
+ x.globalAlpha=1};
+const tick=()=>{raf=0;if(!seen||document.hidden)return;mx+=(tx-mx)*.06;my+=(ty-my)*.06;t+=.016;paint();if(!calm())raf=requestAnimationFrame(tick)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);cw=c.clientWidth;ch=c.clientHeight;c.width=cw*d;c.height=ch*d;x.setTransform(d,0,0,d,0,0);paint();wake()}).observe(c);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(c);
+document.addEventListener('visibilitychange',wake);new MutationObserver(wake).observe(root,{attributes:true,attributeFilter:['class','data-theme']});
+$('.hero').addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height});
+/* project cards tilt toward the pointer */
+if(matchMedia('(hover:hover)').matches){let last;$('#grid').addEventListener('pointermove',e=>{const p=e.target.closest('.proj');if(last&&last!==p)last.style.transform='';last=p;if(!p||calm())return;const b=p.getBoundingClientRect();p.style.transform=`perspective(900px) rotateX(${((e.clientY-b.top)/b.height-.5)*-9}deg) rotateY(${((e.clientX-b.left)/b.width-.5)*9}deg)`});$('#grid').addEventListener('pointerleave',()=>{if(last)last.style.transform=''})}}
 }
