@@ -258,3 +258,7 @@ html:not(.a-still) .steps::before{animation:ln linear both;animation-timeline:vi
 .about h2{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.05}
 .heroText h1{font-size:clamp(3rem,8.6vw,7.8rem)}.heroText h1>span{white-space:nowrap}
 @media(max-width:700px){.heroText h1{font-size:clamp(2.6rem,15vw,5rem)}.swap{display:block}}
+/* key press as an overlay, so the key colour follows the theme */
+.keys i{position:relative;isolation:isolate}.keys i::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#0a7fd0;opacity:0;animation:kp 4.5s infinite;animation-delay:inherit}
+.keys i:nth-child(odd):not(:nth-child(7))::after{animation:none}
+@keyframes ky{0%,7%{color:#fff;scale:.92}14%,100%{scale:1}}@keyframes kp{0%,7%{opacity:1}14%,100%{opacity:0}}
