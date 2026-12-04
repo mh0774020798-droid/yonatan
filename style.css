@@ -262,3 +262,5 @@ html:not(.a-still) .steps::before{animation:ln linear both;animation-timeline:vi
 .keys i{position:relative;isolation:isolate}.keys i::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#0a7fd0;opacity:0;animation:kp 4.5s infinite;animation-delay:inherit}
 .keys i:nth-child(odd):not(:nth-child(7))::after{animation:none}
 @keyframes ky{0%,7%{color:#fff;scale:.92}14%,100%{scale:1}}@keyframes kp{0%,7%{opacity:1}14%,100%{opacity:0}}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:44px;border-radius:36px;background:#0b0d14;box-shadow:var(--lift);border:1px solid var(--rule)}
+@media(max-width:700px){.film{border-radius:22px;margin-top:28px}}
