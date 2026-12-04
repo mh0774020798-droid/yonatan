@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יונתן | מוקד המערכות</title>
+<meta name="description" content="יונתן, מוקד המערכות: מערכות טלפוניות בימות המשיח, אפליקציות אנדרואיד, אתרים ותוספים לפורומים.">
+<meta name="theme-color" content="#0b4f56">
+<meta property="og:title" content="יונתן | מוקד המערכות">
+<meta property="og:description" content="מערכות טלפוניות, אפליקציות, אתרים ותוספים. מהשיחה הראשונה ועד מערכת שעובדת.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var p=JSON.parse(localStorage.getItem('yn-prefs')||'{}'),h=document.documentElement;if(p.theme&&p.theme!=='auto')h.dataset.theme=p.theme;if(p.size)h.style.fontSize=p.size+'%';['contrast','links','still'].forEach(function(k){if(p[k])h.classList.add('a-'+k)})}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"מוקד המערכות","founder":{"@type":"Person","name":"יונתן"},"telephone":"+972-73-364-3012","email":"mh0774020798@gmail.com","sameAs":["https://github.com/mh0774020798-droid","https://mitmachim.top/user/מוקד-המערכות"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="יונתן, לראש העמוד">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11"/><path d="M15 12l9 12v13M33 12l-9 12"/></svg>
+    <span><b>יונתן</b><small>מוקד המערכות</small></span>
+  </a>
+  <nav id="nav" aria-label="ראשי">
+    <a href="#services">שירותים</a><a href="#work">עבודות</a><a href="#price">מחירים</a><a href="#process">איך עובדים</a><a href="#about">אודות</a><a href="#faq">שאלות</a>
+  </nav>
+  <div class="tools">
+    <button id="cmdBtn" class="ico" aria-label="חיפוש באתר" title="חיפוש (Ctrl+K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+    <button id="themeBtn" class="ico" aria-label="החלפת ערכת צבעים"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+    <a class="btn small" href="#contact">דברו איתי</a>
+    <button id="menuBtn" class="ico" aria-label="תפריט" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap heroText">
+    <div>
+      <p id="greet"></p>
+      <h1>אתם אומרים מה צריך, אני מחבר את הקו</h1>
+    </div>
+    <div class="lead">
+      <p>קווים טלפוניים, אפליקציות, אתרים ותוספים לפורומים. מהשיחה הראשונה ועד מערכת שעובדת.</p>
+      <div class="row"><a class="btn red" href="#contact">שליחת פנייה</a><a class="btn line" href="#price">חישוב מחיר</a><a class="btn ghost" href="tel:+972733643012"><bdi>073-364-3012</bdi></a></div>
+    </div>
+  </div>
+  <div class="wrap board" aria-label="מרכזייה אינטראקטיבית">
+    <div class="needs" role="tablist" aria-label="מה צריך?" id="needs"></div>
+    <div class="cords"><svg id="cords" aria-hidden="true"></svg></div>
+    <div class="answer" role="tabpanel" aria-live="polite" id="answer" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>מה אני בונה</h2>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band tint" id="work">
+  <div class="wrap">
+    <div class="headRow"><h2>עבודות נבחרות</h2><a href="https://github.com/mh0774020798-droid?tab=repositories" target="_blank" rel="noopener">כל המאגרים בגיטהאב</a></div>
+    <div class="filters">
+      <div id="chips" role="group" aria-label="סינון לפי תחום"></div>
+      <label class="find"><span class="vh">חיפוש בעבודות</span><input id="q" type="search" placeholder="חיפוש בעבודות"></label>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="none" hidden>לא נמצאה עבודה מתאימה. <button class="text" id="clear">ניקוי הסינון</button></p>
+    <p id="live" class="note"></p>
+  </div>
+</section>
+
+<section class="band" id="price">
+  <div class="wrap">
+    <h2>הצעת מחיר ראשונית</h2>
+    <p class="sub">בוחרים מה צריך ורואים מיד הערכה. המחיר הסופי נסגר בכתב אחרי שיחה קצרה.</p>
+    <div class="quote">
+      <div class="qform">
+        <div class="seg" role="group" aria-label="סוג הפרויקט" id="qKind"></div>
+        <div class="packs" role="radiogroup" aria-label="חבילה" id="qPacks"></div>
+        <h3>תוספות</h3>
+        <div class="adds" id="qAdds"></div>
+        <label class="rush"><input type="checkbox" id="qRush"><span>עבודה דחופה</span><b>25%+</b></label>
+      </div>
+      <aside class="bill" aria-label="סיכום ההצעה">
+        <h3 id="bKind"></h3>
+        <ul id="bLines"></ul>
+        <p class="sum"><span>הערכה</span><output id="bSum" aria-live="polite"></output></p>
+        <p class="fine">הערכה ראשונית בלבד, לא הצעה מחייבת. ללא מע״מ, אם חל, וללא עלויות של ספקים חיצוניים כמו דומיין, אחסון או יחידות בימות המשיח.</p>
+        <button class="btn red" id="qSend">שליחה כפנייה</button>
+        <button class="text" id="qCopy">העתקת ההצעה</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>מהשיחה הראשונה ועד מסירה</h2>
+    <ol class="steps">
+      <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M14 12h52a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H36L22 54V44h-8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/><path class="a" d="M22 24h36M22 33h22"/></svg><h3>שיחה</h3><p>מספרים לי מה צריך, מי המשתמשים ומה כבר קיים.</p></li>
+      <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M18 6h32l12 12v36H18z"/><path class="a" d="M27 24h26M27 33h26M27 42h14"/></svg><h3>אפיון והצעה</h3><p>מסכמים בכתב מה ייבנה, מה לא, ובכמה.</p></li>
+      <li><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="8" width="64" height="44" rx="5"/><path class="a" d="M30 22l-9 8 9 8M50 22l9 8-9 8"/></svg><h3>בנייה</h3><p>רואים גרסה עובדת תוך כדי ומעירים בזמן.</p></li>
+      <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 5l28 9v16c0 14-12 22-28 26C24 52 12 44 12 30V14z"/><path class="a" d="M27 30l9 9 17-18"/></svg><h3>מסירה</h3><p>הכול נבדק, מועבר אליכם ומוסבר בפשטות.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band deep" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>נעים להכיר, יונתן</h2>
+      <p>אני בונה מערכות תחת השם <b>מוקד המערכות</b>: קווים טלפוניים, אפליקציות, אתרים וכלים לפורומים. אני אוהב לעזור לבריות, ולפתור בעיה אמיתית עם כלי שפשוט עובד.</p>
+      <p>רוב העבודות שלי בעברית מלאה, מימין לשמאל, וחלקן פועלות גם בלי אינטרנט. חלק מהקוד פתוח בגיטהאב ואפשר לבדוק אותו.</p>
+      <div class="row">
+        <a class="btn line" href="https://github.com/mh0774020798-droid" target="_blank" rel="noopener">גיטהאב</a>
+        <a class="btn line" href="https://mitmachim.top/user/מוקד-המערכות" target="_blank" rel="noopener">מתמחים טופ</a>
+        <button class="btn line" id="vcard">שמירה באנשי קשר</button>
+      </div>
+    </div>
+    <dl class="tech">
+      <div><dt>טלפוניה</dt><dd>ימות המשיח, IVR, תמלול והקראה</dd></div>
+      <div><dt>אפליקציות</dt><dd>Android, Kotlin, Windows, macOS</dd></div>
+      <div><dt>אתרים</dt><dd>HTML, CSS, JavaScript, Node.js</dd></div>
+      <div><dt>פורומים</dt><dd>תוספי NodeBB, תוספי דפדפן</dd></div>
+      <div><dt>אוטומציה</dt><dd>Python, GitHub Actions, Gemini</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2>שאלות נפוצות</h2>
+    <div>
+      <details><summary>כמה זה עולה?</summary><p>אפשר לקבל הערכה ב<a href="#price">מחשבון המחירים</a>. אחרי שיחה קצרה תקבלו הצעה כתובה לפני שמתחילים.</p></details>
+      <details><summary>כמה זמן זה לוקח?</summary><p>דף פשוט ומערכת מלאה הם לא אותו דבר. לוח הזמנים נקבע באפיון, לפי מה שצריך באמת.</p></details>
+      <details><summary>אפשר לשדרג מערכת קיימת?</summary><p>כן. שלחו קישור או תיאור של מה שיש, ונבדוק אם עדיף לתקן או לבנות מחדש.</p></details>
+      <details><summary>האתרים מתאימים לנייד?</summary><p>כן. האתרים נבנים לנייד ולמחשב, בעברית ומימין לשמאל.</p></details>
+      <details><summary>איך פונים?</summary><p>בטופס שלמטה, במייל, בטלפון או בהודעה במתמחים טופ. מה שנוח לכם.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="contact">
+  <div class="wrap contact">
+    <div class="side">
+      <h2>ספרו לי מה צריך</h2>
+      <p>הפנייה נשלחת ישירות למייל שלי.</p>
+      <ul class="ways">
+        <li><span>טלפון</span><a href="tel:+972733643012"><bdi>073-364-3012</bdi></a><button class="text" data-copy="0733643012">העתקה</button></li>
+        <li><span>מייל</span><a href="mailto:mh0774020798@gmail.com"><bdi>mh0774020798@gmail.com</bdi></a><button class="text" data-copy="mh0774020798@gmail.com">העתקה</button></li>
+        <li><span>פורום</span><a href="https://mitmachim.top/user/מוקד-המערכות" target="_blank" rel="noopener">מוקד המערכות במתמחים טופ</a></li>
+        <li><span>קוד</span><a href="https://github.com/mh0774020798-droid" target="_blank" rel="noopener">הפרופיל בגיטהאב</a></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <fieldset><legend>במה מדובר?</legend><div id="topics" class="pick"></div></fieldset>
+      <div class="two">
+        <label>שם *<input id="name" name="name" autocomplete="name" required maxlength="80"><em></em></label>
+        <label>טלפון<input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20"><em></em></label>
+      </div>
+      <label>מייל<input id="email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="120"><em></em></label>
+      <div class="two">
+        <label>מתי צריך?<select id="when" name="when"><option>גמיש</option><option>בחודש הקרוב</option><option>בשבוע הקרוב</option><option>דחוף</option></select></label>
+        <label>איך לחזור אליך?<select id="how" name="how"><option>טלפון</option><option>מייל</option></select></label>
+      </div>
+      <label>פירוט *<textarea id="msg" name="msg" rows="5" required maxlength="2000"></textarea><em></em><small id="count">0 / 2000</small></label>
+      <label class="trap" aria-hidden="true">אתר<input name="_honey" tabindex="-1" autocomplete="off"></label>
+      <label class="agree"><input type="checkbox" id="ok" required><span>קראתי את <button type="button" class="text" data-open="privacy">הודעת הפרטיות</button> *</span></label><em id="okErr"></em>
+      <div class="row"><button class="btn red" id="send">שליחת הפנייה</button><button type="button" class="btn line" id="viaMail">שליחה מהמייל שלי</button><button type="button" class="text" id="copyMsg">העתקת הנוסח</button></div>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><b>יונתן</b><br>מוקד המערכות</p>
+    <nav aria-label="תחתון"><a href="#services">שירותים</a><a href="#work">עבודות</a><a href="#price">מחירים</a><a href="#contact">יצירת קשר</a><button class="text" data-open="access">הצהרת נגישות</button><button class="text" data-open="privacy">פרטיות</button><button class="text" id="share">שיתוף האתר</button></nav>
+    <p id="hdate"></p>
+  </div>
+</footer>
+
+<a id="up" href="#top" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<div class="callbar"><a href="tel:+972733643012">חיוג</a><a href="#contact">שליחת פנייה</a></div>
+
+<button id="accBtn" class="ico" aria-label="אפשרויות נגישות" aria-expanded="false" aria-controls="acc"><svg viewBox="0 0 24 24"><circle class="fill" cx="12" cy="4.5" r="2"/><path d="M4 9l8 1.5L20 9M12 10.5V15M12 15l-4 6M12 15l4 6"/></svg></button>
+<div id="acc" hidden>
+  <b>נגישות</b>
+  <div class="sz"><button data-sz="-10" aria-label="הקטנת טקסט">א-</button><output id="szOut">100%</output><button data-sz="10" aria-label="הגדלת טקסט">א+</button></div>
+  <label><input type="checkbox" data-a="contrast"> ניגודיות גבוהה</label>
+  <label><input type="checkbox" data-a="links"> הדגשת קישורים</label>
+  <label><input type="checkbox" data-a="still"> עצירת תנועה</label>
+  <button class="text" id="accReset">איפוס</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT"><form method="dialog"><button class="ico x" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="dlgT"></h2><div id="dlgB"></div></dialog>
+<dialog id="cmd" aria-label="חיפוש באתר"><input id="cmdQ" type="search" placeholder="מה מחפשים?" aria-label="מה מחפשים?"><ul id="cmdL"></ul></dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="wrap">לצפייה מלאה יש להפעיל JavaScript. אפשר לפנות בטלפון 073-364-3012 או במייל mh0774020798@gmail.com.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
